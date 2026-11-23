@@ -1,2 +1,54 @@
-# Ismaila-Physics
-Physique App
+<div align="center">
+
+# ⚛️ Physique App
+
+**Trois mini-laboratoires interactifs de physique quantique : ion piégé, inégalités de Bell, qubit de Bloch**
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests](https://github.com/IsmailaDEH/Ismaila-Physics/actions/workflows/tests.yml/badge.svg)
+
+</div>
+
+<p align="center"><img src="figures/apercu.png" width="100%"></p>
+
+## 🧪 Les laboratoires
+
+| Onglet | Ce qu'on manipule | Ce qu'on observe |
+|---|---|---|
+| 🪤 **Ion piégé** | Température n̄, paramètre de Lamb-Dicke η, durée d'impulsion | Porteuse et bandes latérales ; la bande rouge s'éteint à l'état fondamental ; n̄ déduit du rapport rouge/bleu, n̄/(n̄+1) |
+| 🔗 **Bell–CHSH** | Angle entre réglages, nombre de paires mesurées | S quantique jusqu'à 2√2 contre S ≤ 2 pour un modèle local ; violation en nombre d'écarts-types avec bruit statistique |
+| 🌐 **Qubit de Bloch** | Ω, Δ, T₁, T₂ (avec T₂ ≤ 2T₁) | Oscillations de Rabi amorties, trajectoire du vecteur de Bloch, état stationnaire analytique |
+
+Les couplages de l'ion utilisent la formule exacte de Laguerre, Ω(n→m) = Ω e^(−η²/2) η^|m−n| √(n<!/n>!) L_{n<}^{|m−n|}(η²), au-delà de l'approximation de Lamb-Dicke. Les équations de Bloch sont intégrées numériquement et comparées à la solution stationnaire ρ_ee = ½ s/(1+s).
+
+## 🚀 Lancer l'application
+
+```bash
+git clone https://github.com/IsmailaDEH/Ismaila-Physics.git
+cd Ismaila-Physics
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## ✅ Tests
+
+```bash
+python -m pytest -q      # 8 tests : borne de Tsirelson, borne de Bell, limite de Lamb-Dicke,
+                         # bande rouge noire au fondamental, Rabi exact, état stationnaire de Bloch
+```
+
+## 📁 Organisation
+
+```
+Ismaila-Physics/
+├── app.py              # interface Streamlit (3 onglets)
+├── physique/           # modèles : ion.py, bell.py, qubit.py
+├── tests/              # pytest, lancés par GitHub Actions
+├── apercu.py           # génère figures/apercu.png
+└── requirements.txt
+```
+
+Les versions complètes de ces modèles (solveur de Lindblad, refroidissement par bande latérale, données « mesurées » et ajustées) sont dans mon dépôt principal [IsmailaDEH/Ismaila](https://github.com/IsmailaDEH/Ismaila), projets 08, 11 et 12. Voir aussi le [simulateur de qubit de chat](https://github.com/IsmailaDEH/cat-qubit-simulator).
+
+---
+
+<div align="center"><sub>Ismaila AMADOU DEH · M2 Théories Quantiques (QAT), Université de Tours · Licence MIT</sub></div>
