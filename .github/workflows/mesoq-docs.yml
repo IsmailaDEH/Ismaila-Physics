@@ -1,0 +1,47 @@
+name: mesoq docs
+
+# Builds the HTML and PDF documentation and keeps them as workflow artifacts.
+# Nothing is published: the documentation is not deployed to GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+    paths: ["mesoq/**", ".github/workflows/mesoq-docs.yml"]
+  pull_request:
+    paths: ["mesoq/**", ".github/workflows/mesoq-docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: mesoq
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[docs]"
+      - name: HTML (warnings are errors)
+        run: make -C docs html
+      - name: LaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended tex-gyre texlive-science
+      - name: PDF
+        run: make -C docs latexpdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mesoq-docs-pdf
+          path: mesoq/docs/_build/latex/mesoq.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mesoq-docs-html
+          path: mesoq/docs/_build/html

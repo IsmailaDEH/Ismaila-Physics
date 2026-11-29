@@ -1,0 +1,33 @@
+name: mesoq benchmarks
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"  # weekly, Monday 03:17 UTC
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+        working-directory: mesoq
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: "3.11"
+          channels: conda-forge
+          conda-remove-defaults: true
+      - name: Install Kwant and QuTiP from conda-forge, mesoq from source
+        run: |
+          conda install -y kwant qutip matplotlib pytest pytest-benchmark
+          pip install -e .
+      - name: Timings and agreement report
+        run: python benchmarks/run_benchmarks.py --repeat 5 --out benchmarks/results
+      - name: pytest-benchmark (asserts agreement with the references)
+        run: pytest benchmarks --benchmark-only --benchmark-json=benchmarks/results/pytest-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: mesoq/benchmarks/results/
