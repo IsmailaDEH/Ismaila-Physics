@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use mesoq in your research, please cite it as below."
+title: "mesoq: mesoscopic quantum transport and open-system dynamics with realistic noise"
+type: software
+authors:
+  - family-names: Amadou Deh
+    given-names: Ismaila
+version: 0.1.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/IsmailaDEH/Ismaila-Physics"
+keywords:
+  - open quantum systems
+  - Lindblad equation
+  - mesoscopic transport
+  - Landauer formula
+  - cat qubits

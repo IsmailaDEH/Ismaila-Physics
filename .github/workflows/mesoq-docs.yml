@@ -1,0 +1,57 @@
+name: mesoq docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["mesoq/**", ".github/workflows/mesoq-docs.yml"]
+  pull_request:
+    paths: ["mesoq/**", ".github/workflows/mesoq-docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: mesoq
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[docs]"
+      - name: HTML (warnings are errors)
+        run: make -C docs html
+      - name: LaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended tex-gyre texlive-science
+      - name: PDF
+        run: make -C docs latexpdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mesoq-docs-pdf
+          path: mesoq/docs/_build/latex/mesoq.pdf
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: mesoq/docs/_build/html
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
