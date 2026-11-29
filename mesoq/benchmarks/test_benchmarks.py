@@ -14,7 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from cases import mesolve_case, qpc_case, steadystate_case, wigner_case  # noqa: E402
+from cases import mesolve_case, qpc_case, steadystate_case, wigner_case
 
 pytest.importorskip("pytest_benchmark")
 

@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from cases import Case, all_cases  # noqa: E402
+from cases import Case, all_cases
 
 
 def best_time(fn, repeat: int) -> float:  # type: ignore[no-untyped-def]
@@ -54,8 +54,11 @@ def to_markdown(rows: list[dict[str, object]]) -> str:
         ref = r.get("reference_s")
         lines.append(
             f"| {r['case']} | {r['size']} | {1e3 * float(r['mesoq_s']):.1f} | {r['reference']} | "  # type: ignore[arg-type]
-            + (f"{1e3 * float(ref):.1f} | {float(r['speedup']):.2f}x | {float(r['max_abs_diff']):.1e} |"  # type: ignore[arg-type]
-               if ref is not None else "not installed | – | – |")
+            + (
+                f"{1e3 * float(ref):.1f} | {float(r['speedup']):.2f}x | {float(r['max_abs_diff']):.1e} |"  # type: ignore[arg-type]
+                if ref is not None
+                else "not installed | – | – |"
+            )
         )
     return "\n".join(lines)
 
@@ -93,7 +96,11 @@ def main() -> None:
         row = run(case, args.repeat)
         print(row, flush=True)
         rows.append(row)
-    meta = {"python": platform.python_version(), "machine": platform.machine(), "processor": platform.processor()}
+    meta = {
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "processor": platform.processor(),
+    }
     for mod in ("numpy", "scipy", "qutip", "kwant", "mesoq"):
         try:
             meta[mod] = __import__(mod).__version__
