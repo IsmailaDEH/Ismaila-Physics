@@ -68,8 +68,14 @@ def test_free_cat_decoherence_formula() -> None:
     assert np.allclose(res.expect[0], bosonic.free_cat_parity(alpha, kappa, t), atol=1e-6)
     # for large alpha the parity equals the fringe visibility exp(-2|a|^2 (1 - e^{-kt}))
     assert np.allclose(res.expect[0], bosonic.free_cat_coherence(alpha, kappa, t), atol=2e-3)
-    odd = mq.mesolve(None, bosonic.cat_state(N, 1.0, -1), t, [np.sqrt(kappa) * mq.destroy(N)], [mq.parity(N)],
-                     mq.SolverOptions(rtol=1e-9, atol=1e-11))
+    odd = mq.mesolve(
+        None,
+        bosonic.cat_state(N, 1.0, -1),
+        t,
+        [np.sqrt(kappa) * mq.destroy(N)],
+        [mq.parity(N)],
+        mq.SolverOptions(rtol=1e-9, atol=1e-11),
+    )
     assert np.allclose(odd.expect[0], bosonic.free_cat_parity(1.0, kappa, t, parity=-1), atol=1e-6)
 
 
