@@ -1,5 +1,8 @@
 name: mesoq docs
 
+# Builds the HTML and PDF documentation and keeps them as workflow artifacts.
+# Nothing is published: the documentation is not deployed to GitHub Pages.
+
 on:
   push:
     branches: [main]
@@ -38,20 +41,7 @@ jobs:
         with:
           name: mesoq-docs-pdf
           path: mesoq/docs/_build/latex/mesoq.pdf
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
-          path: ${{ github.workspace }}/mesoq/docs/_build/html
-
-  deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          name: mesoq-docs-html
+          path: mesoq/docs/_build/html
