@@ -3,7 +3,6 @@
 **Mesoscopic quantum transport and open-system dynamics with realistic noise.**
 
 [![CI](https://github.com/IsmailaDEH/Ismaila-Physics/actions/workflows/mesoq-ci.yml/badge.svg)](https://github.com/IsmailaDEH/Ismaila-Physics/actions/workflows/mesoq-ci.yml)
-[![docs](https://github.com/IsmailaDEH/Ismaila-Physics/actions/workflows/mesoq-docs.yml/badge.svg)](https://ismailadeh.github.io/Ismaila-Physics/)
 ![python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
 ![typed](https://img.shields.io/badge/typing-mypy%20--strict-informational)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -62,7 +61,7 @@ all of them.
 * **Benchmarks** against QuTiP and Kwant, in `benchmarks/`. Every timing is paired with
   an agreement check.
 * **Documentation**: Sphinx, with a user guide, theory pages (in LaTeX) and the API
-  reference, published as HTML and as a PDF.
+  reference, built as HTML and as a PDF ([`mesoq-documentation.pdf`](mesoq-documentation.pdf)).
 * **CI**: GitHub Actions on Linux, macOS and Windows with Python 3.10–3.13. Releases go
   to PyPI through trusted publishing.
 

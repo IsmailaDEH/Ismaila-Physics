@@ -53,7 +53,6 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/IsmailaDEH/Ismaila-Physics/tree/main/mesoq"
-Documentation = "https://ismailadeh.github.io/Ismaila-Physics/"
 Source = "https://github.com/IsmailaDEH/Ismaila-Physics"
 Issues = "https://github.com/IsmailaDEH/Ismaila-Physics/issues"
 
