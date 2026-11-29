@@ -53,8 +53,9 @@ def mesolve_case(N: int, n_times: int = 101) -> Case:
         qn = qutip.num(N)
 
         def reference() -> np.ndarray:
-            return np.asarray(qutip.mesolve(qH, qpsi, t, qc, e_ops=[qn],
-                                            options={"atol": 1e-8, "rtol": 1e-6}).expect[0])
+            return np.asarray(
+                qutip.mesolve(qH, qpsi, t, qc, e_ops=[qn], options={"atol": 1e-8, "rtol": 1e-6}).expect[0]
+            )
     except ImportError:  # pragma: no cover
         pass
     return Case("mesolve", N, ours, reference, "QuTiP")

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "qutip": "5.3.1",
+    "kwant": "not installed",
+    "mesoq": "0.1.0"
+  },
+  "rows": [
+    {
+      "case": "mesolve",
+      "size": 10,
+      "reference": "QuTiP",
+      "mesoq_s": 0.027279500999611628,
+      "reference_s": 0.032604120999621955,
+      "max_abs_diff": 3.658421121599531e-08,
+      "speedup": 1.1951875879286111
+    },
+    {
+      "case": "mesolve",
+      "size": 20,
+      "reference": "QuTiP",
+      "mesoq_s": 0.05351809600006163,
+      "reference_s": 0.5686522639998657,
+      "max_abs_diff": 7.264413870444741e-08,
+      "speedup": 10.62542030641768
+    },
+    {
+      "case": "mesolve",
+      "size": 30,
+      "reference": "QuTiP",
+      "mesoq_s": 0.12951021799972295,
+      "reference_s": 4.125537732000339,
+      "max_abs_diff": 1.0880732048690334e-07,
+      "speedup": 31.854920760068246
+    },
+    {
+      "case": "mesolve",
+      "size": 40,
+      "reference": "QuTiP",
+      "mesoq_s": 0.23462703599989254,
+      "reference_s": 27.561785508999947,
+      "max_abs_diff": 1.4514159163425688e-07,
+      "speedup": 117.47062904128649
+    },
+    {
+      "case": "steadystate",
+      "size": 10,
+      "reference": "QuTiP",
+      "mesoq_s": 0.003620463000061136,
+      "reference_s": 0.016681352999967203,
+      "max_abs_diff": 5.551115123125783e-16,
+      "speedup": 4.607519259190197
+    },
+    {
+      "case": "steadystate",
+      "size": 20,
+      "reference": "QuTiP",
+      "mesoq_s": 0.006558938999660313,
+      "reference_s": 0.18746976400007043,
+      "max_abs_diff": 7.802476885071851e-16,
+      "speedup": 28.582330771757363
+    },
+    {
+      "case": "steadystate",
+      "size": 30,
+      "reference": "QuTiP",
+      "mesoq_s": 0.007542758999989019,
+      "reference_s": 0.2206877959997655,
+      "max_abs_diff": 5.083065404868406e-16,
+      "speedup": 29.25823243193728
+    },
+    {
+      "case": "steadystate",
+      "size": 40,
+      "reference": "QuTiP",
+      "mesoq_s": 0.010599649000141653,
+      "reference_s": 0.6929361880002034,
+      "max_abs_diff": 4.440892098500626e-16,
+      "speedup": 65.37350321609169
+    },
+    {
+      "case": "wigner",
+      "size": 10,
+      "reference": "QuTiP",
+      "mesoq_s": 0.024423532000128034,
+      "reference_s": 0.015746002000014414,
+      "max_abs_diff": 3.608224830031759e-16,
+      "speedup": 0.6447061792672686
+    },
+    {
+      "case": "wigner",
+      "size": 20,
+      "reference": "QuTiP",
+      "mesoq_s": 0.11798705499995776,
+      "reference_s": 0.05570410300015283,
+      "max_abs_diff": 2.2620794126737565e-15,
+      "speedup": 0.472120462708157
+    },
+    {
+      "case": "wigner",
+      "size": 30,
+      "reference": "QuTiP",
+      "mesoq_s": 0.21951856500027134,
+      "reference_s": 0.13084502099991369,
+      "max_abs_diff": 2.1566082253343666e-14,
+      "speedup": 0.5960544658250292
+    },
+    {
+      "case": "wigner",
+      "size": 40,
+      "reference": "QuTiP",
+      "mesoq_s": 0.4726798290002989,
+      "reference_s": 0.26447566399974676,
+      "max_abs_diff": 2.9531932455029164e-13,
+      "speedup": 0.5595239055559096
+    },
+    {
+      "case": "qpc_transmission",
+      "size": 20,
+      "reference": "Kwant",
+      "mesoq_s": 0.01249951499994495
+    },
+    {
+      "case": "qpc_transmission",
+      "size": 40,
+      "reference": "Kwant",
+      "mesoq_s": 0.030323897000016586
+    },
+    {
+      "case": "qpc_transmission",
+      "size": 60,
+      "reference": "Kwant",
+      "mesoq_s": 0.46958859300002587
+    }
+  ]
+}
