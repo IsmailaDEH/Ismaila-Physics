@@ -44,7 +44,7 @@ def fermi(energy: ArrayLike, mu: float, temperature: float) -> RealArray:
 
 
 def transmission(system: System, energy: float, leads: tuple[int, int] = (0, 1)) -> float:
-    """Transmission probability ``T_{out <- in}`` with ``leads = (in, out)``.
+    r"""Transmission probability :math:`T_{\mathrm{out}\leftarrow\mathrm{in}}` with ``leads = (in, out)``.
 
     Examples
     --------
@@ -80,7 +80,7 @@ def transmission_matrix(system: System, energy: float) -> RealArray:
 
 
 def conductance(system: System, energies: ArrayLike, leads: tuple[int, int] = (0, 1)) -> RealArray:
-    """Zero-temperature conductance in units of ``2e^2/h`` at every energy."""
+    r"""Zero-temperature conductance in units of :math:`2e^2/h` at every energy."""
     es = np.atleast_1d(np.asarray(energies, dtype=float))
     return np.array([transmission(system, float(e), leads) for e in es])
 

@@ -28,14 +28,14 @@ __all__ = ["NoiseModel"]
 
 @dataclass(frozen=True)
 class NoiseModel:
-    """Markovian relaxation and dephasing specified by T1, T2 and n_th.
+    r"""Markovian relaxation and dephasing specified by :math:`T_1`, :math:`T_2` and :math:`n_\mathrm{th}`.
 
     Parameters
     ----------
     T1:
         Energy relaxation time (``inf`` for none).
     T2:
-        Coherence time; defaults to the relaxation limit ``2 T1``.
+        Coherence time; defaults to the relaxation limit :math:`T_2 = 2T_1`.
     n_th:
         Thermal occupation of the bath at the transition frequency.
 
@@ -60,19 +60,19 @@ class NoiseModel:
 
     @property
     def gamma1(self) -> float:
-        """Relaxation rate ``1 / T1``."""
+        r"""Relaxation rate :math:`\Gamma_1 = 1/T_1`."""
         return 0.0 if np.isinf(self.T1) else 1.0 / self.T1
 
     @property
     def gamma_phi(self) -> float:
-        """Pure-dephasing rate ``1/T2 - 1/(2 T1)``."""
+        r"""Pure-dephasing rate :math:`\Gamma_\varphi = 1/T_2 - 1/(2T_1)`."""
         if self.T2 is None:
             return 0.0
         return max(1.0 / self.T2 - 0.5 * self.gamma1, 0.0)
 
     @property
     def Tphi(self) -> float:
-        """Pure-dephasing time ``1 / gamma_phi``."""
+        r"""Pure-dephasing time :math:`T_\varphi = 1/\Gamma_\varphi`."""
         g = self.gamma_phi
         return np.inf if g == 0 else 1.0 / g
 

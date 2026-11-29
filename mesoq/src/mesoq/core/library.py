@@ -1,9 +1,9 @@
-"""Standard operators: Pauli matrices, spin and bosonic ladder operators.
+r"""Standard operators: Pauli matrices, spin and bosonic ladder operators.
 
 Conventions follow QuTiP so that results can be compared directly:
-``basis(2, 0)`` is the eigenstate of ``sigmaz`` with eigenvalue ``+1`` and
-``sigmam() = |1><0|`` lowers it to ``basis(2, 1)``. With the Hamiltonian
-``H = (omega / 2) * sigmaz()``, ``basis(2, 0)`` is therefore the *excited*
+``basis(2, 0)`` is the eigenstate of :math:`\sigma_z` with eigenvalue :math:`+1`, and
+:math:`\sigma_- = |1\rangle\langle 0|` lowers it to ``basis(2, 1)``. With the Hamiltonian
+:math:`H = \tfrac{\omega}{2}\sigma_z`, ``basis(2, 0)`` is therefore the *excited*
 state.
 """
 
@@ -46,32 +46,32 @@ def qzero(n: int) -> Operator:
 
 
 def sigmax() -> Operator:
-    """Pauli X."""
+    r"""Pauli :math:`\sigma_x`."""
     return Operator(np.array([[0, 1], [1, 0]], dtype=complex))
 
 
 def sigmay() -> Operator:
-    """Pauli Y."""
+    r"""Pauli :math:`\sigma_y`."""
     return Operator(np.array([[0, -1j], [1j, 0]], dtype=complex))
 
 
 def sigmaz() -> Operator:
-    """Pauli Z, ``diag(1, -1)``."""
+    r"""Pauli :math:`\sigma_z = \mathrm{diag}(1, -1)`."""
     return Operator(np.array([[1, 0], [0, -1]], dtype=complex))
 
 
 def sigmap() -> Operator:
-    """Raising operator ``|0><1|``."""
+    r"""Raising operator :math:`\sigma_+ = |0\rangle\langle 1|`."""
     return Operator(np.array([[0, 1], [0, 0]], dtype=complex))
 
 
 def sigmam() -> Operator:
-    """Lowering operator ``|1><0|``."""
+    r"""Lowering operator :math:`\sigma_- = |1\rangle\langle 0|`."""
     return Operator(np.array([[0, 0], [1, 0]], dtype=complex))
 
 
 def destroy(n: int, offset: int = 0) -> Operator:
-    """Bosonic annihilation operator truncated to ``n`` Fock states.
+    r"""Bosonic annihilation operator :math:`a` truncated to ``n`` Fock states.
 
     ``offset`` shifts the lowest number state (useful for displaced frames).
     """
@@ -82,48 +82,51 @@ def destroy(n: int, offset: int = 0) -> Operator:
 
 
 def create(n: int, offset: int = 0) -> Operator:
-    """Bosonic creation operator truncated to ``n`` Fock states."""
+    r"""Bosonic creation operator :math:`a^\dagger` truncated to ``n`` Fock states."""
     return destroy(n, offset).dag()
 
 
 def num(n: int, offset: int = 0) -> Operator:
-    """Number operator ``a^dag a``."""
+    r"""Number operator :math:`a^\dagger a`."""
     vals = np.arange(offset, offset + n, dtype=complex)
     return Operator(sp.diags(vals, 0, shape=(n, n), format="csr"))
 
 
 def position(n: int) -> Operator:
-    """Quadrature ``x = (a + a^dag) / sqrt(2)``."""
+    r"""Quadrature :math:`x = (a + a^\dagger)/\sqrt2`."""
     a = destroy(n)
     return (a + a.dag()) / np.sqrt(2.0)
 
 
 def momentum(n: int) -> Operator:
-    """Quadrature ``p = -i (a - a^dag) / sqrt(2)``."""
+    r"""Quadrature :math:`p = -i(a - a^\dagger)/\sqrt2`."""
     a = destroy(n)
     return -1j * (a - a.dag()) / np.sqrt(2.0)
 
 
 def parity(n: int) -> Operator:
-    """Photon-number parity ``exp(i pi a^dag a)``."""
+    r"""Photon-number parity :math:`P = e^{i\pi a^\dagger a}`."""
     return Operator(sp.diags((-1.0) ** np.arange(n) + 0j, 0, shape=(n, n), format="csr"))
 
 
 def displace(n: int, alpha: complex) -> Operator:
-    """Displacement operator ``exp(alpha a^dag - alpha^* a)`` (truncated)."""
+    r"""Displacement operator :math:`D(\alpha) = e^{\alpha a^\dagger - \alpha^* a}` (truncated)."""
     a = destroy(n)
     return (alpha * a.dag() - np.conj(alpha) * a).to_dense().expm()
 
 
 def squeeze(n: int, z: complex) -> Operator:
-    """Single-mode squeezing ``exp((z^* a^2 - z a^dag^2) / 2)`` (truncated)."""
+    r"""Single-mode squeezing :math:`S(z) = e^{(z^* a^2 - z\,a^{\dagger 2})/2}` (truncated)."""
     a = destroy(n)
     op = (np.conj(z) * (a @ a) - z * (a.dag() @ a.dag())) / 2.0
     return op.to_dense().expm()
 
 
 def charge(n_max: int) -> Operator:
-    """Charge operator ``diag(-n_max, ..., n_max)`` for superconducting circuits."""
+    r"""Charge operator :math:`\hat n = \mathrm{diag}(-n_\mathrm{max}, \dots, n_\mathrm{max})`.
+
+    Used for superconducting circuits.
+    """
     return Operator(sp.diags(np.arange(-n_max, n_max + 1, dtype=complex), 0, format="csr"))
 
 

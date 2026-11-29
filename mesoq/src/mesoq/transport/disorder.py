@@ -14,7 +14,7 @@ __all__ = ["DisorderAverage", "anderson", "disorder_average", "thouless_localiza
 
 
 def anderson(system: System, W: float, rng: np.random.Generator | None = None) -> System:
-    """Copy of ``system`` with uniform on-site disorder in ``[-W/2, W/2]``."""
+    r"""Copy of ``system`` with uniform on-site disorder in :math:`[-W/2,\,W/2]`."""
     if W < 0:
         raise ValueError("W must be non-negative")
     rng = rng or np.random.default_rng()

@@ -261,18 +261,18 @@ class Operator:
         return float(vals[0]), kets[0]
 
     def overlap(self, other: Operator) -> complex:
-        """Inner product ``<self|other>`` for kets, ``Tr(self^dag other)`` otherwise."""
+        r"""Inner product :math:`\langle a|b\rangle` for kets, :math:`\mathrm{Tr}(A^\dagger B)` otherwise."""
         a = bk.to_dense(self._data)
         b = bk.to_dense(other._data)
         return complex(np.vdot(a, b))
 
     def matrix_element(self, bra: Operator, ket: Operator) -> complex:
-        """``<bra|self|ket>`` (``bra`` may be given as a ket)."""
+        r""":math:`\langle\phi|A|\psi\rangle` (the bra may be given as a ket)."""
         left = bra.dag() if bra.isket else bra
         return complex((left @ self @ ket).full()[0, 0])
 
     def proj(self) -> Operator:
-        """Projector ``|psi><psi|`` of a ket."""
+        r"""Projector :math:`|\psi\rangle\langle\psi|` of a ket."""
         if not self.isket:
             raise TypeError("proj requires a ket")
         return self @ self.dag()
@@ -361,7 +361,7 @@ def tensor(*ops: Operator | Sequence[Operator]) -> Operator:
 
 
 def ket2dm(psi: Operator) -> Operator:
-    """Density matrix ``|psi><psi|`` of a ket (operators are returned unchanged)."""
+    r"""Density matrix :math:`|\psi\rangle\langle\psi|` of a ket (operators are returned unchanged)."""
     if psi.isket:
         return psi @ psi.dag()
     if psi.isoper:

@@ -43,7 +43,7 @@ def greens_function(
     rows: Sequence[int] | None = None,
     cols: Sequence[int] | None = None,
 ) -> ComplexArray:
-    """Block ``G^R[rows, cols]`` (full matrix if both are ``None``).
+    r"""Block :math:`G^R_{\mathrm{rows},\,\mathrm{cols}}` (full matrix if both are ``None``).
 
     Only the requested columns are computed, with a single sparse LU
     factorisation.

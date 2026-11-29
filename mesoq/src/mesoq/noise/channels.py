@@ -27,7 +27,10 @@ def _check_prob(p: float, name: str) -> None:
 
 
 def amplitude_damping(gamma: float) -> list[Operator]:
-    """Amplitude damping ``|0> -> |1>`` with probability ``gamma`` (QuTiP basis convention)."""
+    r"""Amplitude damping :math:`|0\rangle \to |1\rangle` with probability :math:`\gamma`.
+
+    Uses the QuTiP basis convention.
+    """
     _check_prob(gamma, "gamma")
     k0 = np.array([[np.sqrt(1 - gamma), 0], [0, 1]], dtype=complex)
     k1 = np.array([[0, 0], [np.sqrt(gamma), 0]], dtype=complex)
@@ -35,7 +38,7 @@ def amplitude_damping(gamma: float) -> list[Operator]:
 
 
 def phase_damping(lam: float) -> list[Operator]:
-    """Phase damping: coherences are multiplied by ``sqrt(1 - lam)``."""
+    r"""Phase damping: coherences are multiplied by :math:`\sqrt{1-\lambda}`."""
     _check_prob(lam, "lam")
     k0 = np.array([[1, 0], [0, np.sqrt(1 - lam)]], dtype=complex)
     k1 = np.array([[0, 0], [0, np.sqrt(lam)]], dtype=complex)
@@ -43,7 +46,7 @@ def phase_damping(lam: float) -> list[Operator]:
 
 
 def depolarizing(p: float) -> list[Operator]:
-    """Depolarising channel ``rho -> (1 - p) rho + p I/2``."""
+    r"""Depolarising channel :math:`\rho \mapsto (1-p)\,\rho + p\,I/2`."""
     _check_prob(p, "p")
     paulis = [
         np.eye(2),

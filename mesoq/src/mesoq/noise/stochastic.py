@@ -1,7 +1,7 @@
-"""Classical stochastic noise processes and Monte-Carlo dephasing.
+r"""Classical stochastic noise processes and Monte-Carlo dephasing.
 
 These processes model slow fluctuations of a qubit frequency
-``omega_q + xi(t)``. Their exact spectra are available through
+:math:`\omega_q + \xi(t)`. Their exact spectra are available through
 :meth:`StochasticProcess.spectrum`, so simulations can be compared with
 the Gaussian filter-function prediction of :mod:`mesoq.noise.spectra`.
 """
@@ -48,7 +48,7 @@ class StochasticProcess(ABC):
 
 
 class OrnsteinUhlenbeck(StochasticProcess):
-    """Gaussian process with ``<xi(t) xi(0)> = sigma^2 exp(-|t|/tau_c)``.
+    r"""Gaussian process with :math:`\langle\xi(t)\xi(0)\rangle = \sigma^2 e^{-|t|/\tau_c}`.
 
     Sampled with the exact discrete update, so there is no time-step error.
     """
@@ -76,9 +76,9 @@ class OrnsteinUhlenbeck(StochasticProcess):
 
 
 class RandomTelegraph(StochasticProcess):
-    """Symmetric random telegraph noise ``xi = ±amplitude`` switching at ``rate``.
+    r"""Symmetric random telegraph noise :math:`\xi = \pm a` switching at the rate :math:`\gamma`.
 
-    The correlation function is ``amplitude^2 exp(-2 rate |t|)``.
+    The correlation function is :math:`a^2 e^{-2\gamma|t|}`.
     """
 
     def __init__(self, amplitude: float, rate: float) -> None:
@@ -113,7 +113,7 @@ class TelegraphEnsemble(StochasticProcess):
     def one_over_f(
         cls, amplitude: float, omega_min: float, omega_max: float, n_fluctuators: int = 40
     ) -> TelegraphEnsemble:
-        r"""Fluctuators with log-uniform switching rates reproducing ``S ≈ A/|omega|``.
+        r"""Fluctuators with log-uniform switching rates reproducing :math:`S(\omega) \simeq A/|\omega|`.
 
         For :math:`2\gamma_\mathrm{min} \ll |\omega| \ll 2\gamma_\mathrm{max}`
         a log-uniform density of rates gives

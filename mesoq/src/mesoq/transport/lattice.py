@@ -105,7 +105,7 @@ class Builder:
         self._onsite[i] = complex(value)
 
     def add_hopping(self, i: int, j: int, t: complex, peierls: float = 0.0) -> None:
-        r"""Add the hopping ``H[i, j] = t`` (and its Hermitian conjugate).
+        r"""Add the hopping :math:`H_{ij} = t` (and its Hermitian conjugate).
 
         Parameters
         ----------
