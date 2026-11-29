@@ -47,10 +47,13 @@ cpmg = noise.coherence_decay(spec, t, n_pulses=8)    # CPMG-8
 
 ## Cat qubit
 
+The phase-flip rate is close to $\Gamma_Z \simeq 2\kappa_1\lvert\alpha\rvert^2$, while the bit-flip
+rate $\Gamma_X$ is suppressed exponentially in $\lvert\alpha\rvert^2$.
+
 ```python
 from mesoq import bosonic
 cat = bosonic.TwoPhotonDissipation(N=30, alpha=2.0, kappa_2=1.0, kappa_1=1e-3)
-cat.rates()      # bit-flip (exponentially small), phase-flip ≈ 2 κ1 |α|²
+cat.rates()      # bit flip (exponentially small) and phase flip
 W = mq.wigner(bosonic.cat_state(30, 2.0), np.linspace(-4, 4, 201), np.linspace(-4, 4, 201))
 ```
 

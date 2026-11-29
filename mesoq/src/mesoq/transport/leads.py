@@ -63,12 +63,12 @@ def surface_green_function(
 
 @dataclass(frozen=True)
 class LeadModes:
-    """Bloch modes of a lead propagating or decaying away from the scattering region.
+    r"""Bloch modes of a lead propagating or decaying away from the scattering region.
 
     Attributes
     ----------
     lambdas:
-        Bloch factors ``lambda = exp(i k)`` with ``psi_{n+1} = lambda psi_n``.
+        Bloch factors :math:`\lambda = e^{ik}`, with :math:`\psi_{n+1} = \lambda\psi_n`.
     vectors:
         Mode amplitudes in one unit cell (columns).
     velocities:
@@ -182,7 +182,7 @@ class Lead:
         return int(self.H0.shape[0])
 
     def self_energy(self, energy: float) -> ComplexArray:
-        """Retarded self-energy on the interface sites (cached per energy)."""
+        r"""Retarded self-energy :math:`\Sigma^R(E)` on the interface sites (cached per energy)."""
         key = float(energy)
         if key not in self._cache:
             sigma: ComplexArray | None
@@ -200,7 +200,7 @@ class Lead:
         return self._cache[key]
 
     def _modes_self_energy(self, energy: float) -> ComplexArray | None:
-        """``Sigma = V F`` with ``F = Phi Lambda Phi^-1``; ``None`` if not applicable."""
+        r""":math:`\Sigma = VF` with :math:`F = \Phi\Lambda\Phi^{-1}`; ``None`` if not applicable."""
         if np.linalg.cond(self.V) > 1e10:
             return None
         try:

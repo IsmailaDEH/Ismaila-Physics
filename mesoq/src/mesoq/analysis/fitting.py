@@ -31,7 +31,7 @@ def _pack(names: list[str], popt: np.ndarray, pcov: np.ndarray) -> FitResult:
 
 
 def fit_exponential(t: ArrayLike, y: ArrayLike) -> FitResult:
-    """Fit ``y = A exp(-t / tau) + C``."""
+    r"""Fit :math:`y = A\,e^{-t/\tau} + C`."""
     tt = np.asarray(t, dtype=float)
     yy = np.asarray(y, dtype=float)
     A0 = yy[0] - yy[-1]
@@ -50,7 +50,10 @@ def fit_t1(t: ArrayLike, population: ArrayLike) -> FitResult:
 
 
 def fit_stretched_exponential(t: ArrayLike, y: ArrayLike) -> FitResult:
-    """Fit ``y = A exp(-(t / tau)^beta)`` (``beta = 1`` Markovian, ``2`` quasi-static noise)."""
+    r"""Fit :math:`y = A\,e^{-(t/\tau)^\beta}`.
+
+    :math:`\beta = 1` for Markovian decay, :math:`\beta = 2` for quasi-static noise.
+    """
     tt = np.asarray(t, dtype=float)
     yy = np.asarray(y, dtype=float)
 
@@ -64,7 +67,7 @@ def fit_stretched_exponential(t: ArrayLike, y: ArrayLike) -> FitResult:
 
 
 def fit_damped_cosine(t: ArrayLike, y: ArrayLike, freq_guess: float | None = None) -> FitResult:
-    """Fit Ramsey/Rabi fringes ``y = A exp(-t/tau) cos(2 pi f t + phi) + C``."""
+    r"""Fit Ramsey/Rabi fringes :math:`y = A\,e^{-t/\tau}\cos(2\pi f t + \phi) + C`."""
     tt = np.asarray(t, dtype=float)
     yy = np.asarray(y, dtype=float)
     if freq_guess is None:

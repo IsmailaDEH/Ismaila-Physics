@@ -36,7 +36,7 @@ __all__ = [
 
 
 class NoiseSpectrum(ABC):
-    """Base class of noise spectra: a vectorised callable ``S(omega)``."""
+    r"""Base class of noise spectra: a vectorised callable :math:`S(\omega)`."""
 
     @abstractmethod
     def __call__(self, omega: ArrayLike) -> RealArray:
@@ -78,7 +78,7 @@ class SumSpectrum(NoiseSpectrum):
 
 
 class WhiteNoise(NoiseSpectrum):
-    """Frequency-independent spectrum ``S(omega) = gamma``."""
+    r"""Frequency-independent spectrum :math:`S(\omega) = \gamma`."""
 
     def __init__(self, gamma: float) -> None:
         if gamma < 0:
@@ -266,5 +266,5 @@ def coherence_decay(
     n_pulses: int = 0,
     pulse_fractions: Sequence[float] | np.ndarray | None = None,
 ) -> RealArray:
-    """Coherence ``exp(-chi(t))`` for Gaussian noise."""
+    r"""Coherence :math:`e^{-\chi(t)}` for Gaussian noise."""
     return np.exp(-dephasing_exponent(spectrum, t, n_pulses, pulse_fractions))

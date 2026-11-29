@@ -86,7 +86,7 @@ class CatRates:
 
     @property
     def bias(self) -> float:
-        """Noise bias ``phase_flip / bit_flip``."""
+        r"""Noise bias :math:`\Gamma_Z/\Gamma_X` (``phase_flip / bit_flip``)."""
         return self.phase_flip / self.bit_flip if self.bit_flip > 0 else np.inf
 
 
@@ -140,11 +140,11 @@ class _CatSystem:
         }
 
     def rates(self) -> CatRates:
-        """Bit-flip and phase-flip rates from the four slowest Liouvillian eigenvalues.
+        r"""Bit-flip and phase-flip rates from the four slowest Liouvillian eigenvalues.
 
         The eigenvalues are sorted by decreasing real part: ``0`` (steady
-        state), ``-Gamma_bit``, ``-Gamma_phase`` and its partner, then the
-        stabilisation gap. Assumes ``Gamma_bit < Gamma_phase``, i.e. a cat
+        state), :math:`-\Gamma_X` (bit flip), :math:`-\Gamma_Z` (phase flip) and its partner, then the
+        stabilisation gap. Assumes :math:`\Gamma_X < \Gamma_Z`, i.e. a cat
         large enough for the bias to be > 1.
         """
         vals = self.liouvillian().eigenvalues()

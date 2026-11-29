@@ -18,17 +18,17 @@ __all__ = [
 
 
 def mean_photon_number(state: Operator) -> float:
-    """``<a^dag a>``."""
+    r""":math:`\langle a^\dagger a\rangle`."""
     return float(np.real(expect(num(state.shape[0]), state)))
 
 
 def parity_expectation(state: Operator) -> float:
-    """``<(-1)^(a^dag a)>``."""
+    r""":math:`\langle(-1)^{a^\dagger a}\rangle`."""
     return float(np.real(expect(parity(state.shape[0]), state)))
 
 
 def photon_distribution(state: Operator) -> RealArray:
-    """Fock-state populations ``P(n)``."""
+    r"""Fock-state populations :math:`P(n)`."""
     return np.real(ket2dm(state).diag())
 
 

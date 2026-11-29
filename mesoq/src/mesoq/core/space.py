@@ -58,7 +58,7 @@ def FockSpace(n_levels: int) -> HilbertSpace:
 
 
 def SpinSpace(spin: float) -> HilbertSpace:
-    """Space of a spin ``spin`` (dimension ``2 spin + 1``)."""
+    r"""Space of a spin :math:`s` (dimension :math:`2s+1`)."""
     two_s = round(2 * spin)
     if two_s < 1 or abs(2 * spin - two_s) > 1e-12:
         raise ValueError("spin must be a positive multiple of 1/2")

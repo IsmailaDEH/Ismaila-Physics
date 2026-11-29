@@ -1,8 +1,8 @@
-"""Ready-made mesoscopic devices.
+r"""Ready-made mesoscopic devices.
 
 All devices use the nearest-neighbour hopping ``-t``. Square-lattice devices
 use the on-site energy ``4t`` so that energies are measured from the band
-bottom (continuum limit ``E = t k^2``, i.e. ``hbar^2/2m = t a^2``).
+bottom (continuum limit :math:`E = tk^2`, i.e. :math:`\hbar^2/2m = ta^2`).
 """
 
 from __future__ import annotations
@@ -205,7 +205,7 @@ def buttiker_qpc(
     omega_y: float,
     n_max: int = 50,
 ) -> np.ndarray:
-    """Analytic saddle-point conductance in units of ``2e^2/h`` (``energy`` and ``V0`` broadcast)."""
+    r"""Analytic saddle-point conductance in units of :math:`2e^2/h` (``energy`` and ``V0`` broadcast)."""
     E, V = np.broadcast_arrays(np.asarray(energy, dtype=float), np.asarray(V0, dtype=float))
     n = np.arange(n_max).reshape((-1,) + (1,) * E.ndim)
     eps = 2 * (E[None] - omega_y * (n + 0.5) - V[None]) / omega_x

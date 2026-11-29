@@ -95,7 +95,7 @@ def mesolve(
     e_ops: EOps = None,
     options: SolverOptions | None = None,
 ) -> Result:
-    """Solve the Lindblad master equation.
+    r"""Solve the Lindblad master equation.
 
     Parameters
     ----------
@@ -106,7 +106,7 @@ def mesolve(
     tlist:
         Output times.
     c_ops:
-        Collapse operators (rates included, e.g. ``sqrt(gamma) * a``).
+        Collapse operators, rates included (e.g. :math:`\sqrt{\gamma}\,a`).
     e_ops:
         Observables to record.
     options:
@@ -147,10 +147,10 @@ def evolve_generator(
     solver: str,
     transform: Operator | None = None,
 ) -> Result:
-    """Integrate ``d vec(rho)/dt = L(t) vec(rho)`` and package a :class:`Result`.
+    r"""Integrate :math:`\frac{d}{dt}\vec\rho = \mathcal L(t)\,\vec\rho` and package a :class:`Result`.
 
     ``transform`` is a unitary ``U``: states are evolved in the rotated basis
-    ``U^dag rho U`` and rotated back before being returned. Observables must
+    :math:`U^\dagger\rho\,U` and rotated back before being returned. Observables must
     already be expressed in the rotated basis.
     """
     eops = normalize_eops(e_ops)

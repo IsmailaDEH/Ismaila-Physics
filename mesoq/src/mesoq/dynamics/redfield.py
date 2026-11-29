@@ -49,7 +49,7 @@ def bloch_redfield_tensor(
     secular: bool = True,
     sec_cutoff: float = 0.1,
 ) -> tuple[SuperOperator, Operator]:
-    """Bloch-Redfield generator in the eigenbasis of ``H``.
+    r"""Bloch-Redfield generator in the eigenbasis of ``H``.
 
     Parameters
     ----------
@@ -57,7 +57,7 @@ def bloch_redfield_tensor(
         System Hamiltonian.
     a_ops:
         Pairs ``(A_k, S_k)`` of Hermitian coupling operators and noise spectra
-        ``S_k(omega)`` (callables, vectorised or not).
+        :math:`S_k(\omega)` (callables, vectorised or not).
     c_ops:
         Additional Lindblad collapse operators (lab frame).
     secular:
@@ -69,7 +69,7 @@ def bloch_redfield_tensor(
     (SuperOperator, Operator)
         The full generator (unitary part, Redfield tensor and Lindblad terms)
         in the eigenbasis, and the unitary ``U`` whose columns are the
-        eigenvectors (``rho_eig = U^dag rho U``).
+        eigenvectors (:math:`\rho_\mathrm{eig} = U^\dagger\rho\,U`).
     """
     evals, kets = H.eigenstates()
     U = np.column_stack([k.full().ravel() for k in kets])
