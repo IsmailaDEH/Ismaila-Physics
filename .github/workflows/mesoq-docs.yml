@@ -40,7 +40,7 @@ jobs:
           path: mesoq/docs/_build/latex/mesoq.pdf
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: mesoq/docs/_build/html
+          path: ${{ github.workspace }}/mesoq/docs/_build/html
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
