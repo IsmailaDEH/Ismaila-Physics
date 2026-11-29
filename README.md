@@ -36,6 +36,24 @@ python -m pytest -q      # 8 tests : borne de Tsirelson, borne de Bell, limite d
                          # bande rouge noire au fondamental, Rabi exact, état stationnaire de Bloch
 ```
 
+## 📦 Bibliothèque `mesoq`
+
+Le dossier [`mesoq/`](mesoq/) contient une bibliothèque Python open source (licence MIT,
+prévue pour PyPI) qui simule le transport quantique mésoscopique et la dynamique de
+systèmes ouverts avec bruit réaliste :
+
+* **systèmes ouverts** : Lindblad, sauts quantiques, Bloch-Redfield, spectres d'émission ;
+* **bruit** : spectres blanc, lorentzien, ohmique et 1/f, fonctions de filtre (Ramsey,
+  écho, CPMG), canaux de Kraus ;
+* **qubits de chat** : dissipation à deux photons, chat de Kerr, taux de bit-flip et de
+  phase-flip ;
+* **transport** : fonctions de Green, formule de Landauer-Büttiker, QPC, anneau
+  d'Aharonov-Bohm, désordre d'Anderson.
+
+Le dossier contient aussi cinq notebooks qui reproduisent des résultats connus, une
+documentation Sphinx (HTML et PDF), des benchmarks contre QuTiP et Kwant, et une CI
+dédiée. Voir [`mesoq/README.md`](mesoq/README.md).
+
 ## 📁 Organisation
 
 ```
@@ -44,7 +62,8 @@ Ismaila-Physics/
 ├── physique/           # modèles : ion.py, bell.py, qubit.py
 ├── tests/              # pytest, lancés par GitHub Actions
 ├── apercu.py           # génère figures/apercu.png
-└── requirements.txt
+├── requirements.txt
+└── mesoq/              # bibliothèque Python (src/, tests/, docs/, notebooks/, benchmarks/)
 ```
 
 Les versions complètes de ces modèles (solveur de Lindblad, refroidissement par bande latérale, données « mesurées » et ajustées) sont dans mon dépôt principal [IsmailaDEH/Ismaila](https://github.com/IsmailaDEH/Ismaila), projets 08, 11 et 12. Voir aussi le [simulateur de qubit de chat](https://github.com/IsmailaDEH/cat-qubit-simulator).
