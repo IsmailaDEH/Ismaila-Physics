@@ -22,7 +22,7 @@ __all__ = [
 
 
 def basis(n: int | Sequence[int], k: int | Sequence[int] = 0) -> Operator:
-    """Basis ket ``|k>`` of an ``n``-dimensional space.
+    r"""Basis ket :math:`|k\rangle` of an ``n``-dimensional space.
 
     With sequences, returns the tensor product of the basis kets.
 
@@ -50,19 +50,19 @@ fock = basis
 
 
 def fock_dm(n: int, k: int = 0) -> Operator:
-    """Density matrix of the number state ``|k>``."""
+    r"""Density matrix of the number state :math:`|k\rangle`."""
     return ket2dm(basis(n, k))
 
 
 def coherent(n: int, alpha: complex, method: str = "operator") -> Operator:
-    """Coherent state ``|alpha>`` truncated to ``n`` Fock states.
+    r"""Coherent state :math:`|\alpha\rangle` truncated to ``n`` Fock states.
 
     Parameters
     ----------
     method:
         ``"operator"`` applies the truncated displacement operator to the
         vacuum (QuTiP's default); ``"analytic"`` uses the Poisson amplitudes
-        ``exp(-|alpha|^2/2) alpha^k / sqrt(k!)`` and renormalises.
+        :math:`e^{-|\alpha|^2/2}\,\alpha^k/\sqrt{k!}` and renormalises.
     """
     if method == "operator":
         return displace(n, alpha) @ basis(n, 0)
@@ -83,7 +83,7 @@ def coherent_dm(n: int, alpha: complex, method: str = "operator") -> Operator:
 
 
 def thermal_dm(n: int, n_th: float) -> Operator:
-    """Thermal state with mean occupation ``n_th`` (truncated, renormalised)."""
+    r"""Thermal state with mean occupation :math:`n_\mathrm{th}` (truncated, renormalised)."""
     if n_th < 0:
         raise ValueError("n_th must be non-negative")
     if n_th == 0:
@@ -95,5 +95,5 @@ def thermal_dm(n: int, n_th: float) -> Operator:
 
 
 def maximally_mixed_dm(n: int) -> Operator:
-    """Identity divided by ``n``."""
+    r"""Maximally mixed state :math:`I/n`."""
     return Operator(np.eye(n, dtype=complex) / n)

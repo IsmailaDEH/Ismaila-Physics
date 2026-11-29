@@ -33,7 +33,7 @@ __all__ = [
 
 
 class SuperOperator:
-    """Linear map on operators, stored as an ``N^2 x N^2`` matrix.
+    r"""Linear map on operators, stored as an :math:`N^2\times N^2` matrix.
 
     Parameters
     ----------
@@ -55,7 +55,7 @@ class SuperOperator:
 
     @property
     def data(self) -> Matrix:
-        """Underlying ``N^2 x N^2`` matrix."""
+        r"""Underlying :math:`N^2\times N^2` matrix."""
         return self._data
 
     @property
@@ -122,7 +122,7 @@ class SuperOperator:
 
 
 def operator_to_vector(op: Operator) -> ComplexArray:
-    """Column-stacked vector ``vec(op)``."""
+    r"""Column-stacked vector :math:`\mathrm{vec}(A)`."""
     return bk.to_dense(op.data).reshape(-1, order="F")
 
 
@@ -140,19 +140,19 @@ def _sp(op: Operator) -> sp.csr_matrix:
 
 
 def spre(a: Operator) -> SuperOperator:
-    """Left multiplication ``X -> A X``."""
+    r"""Left multiplication :math:`X \mapsto AX`."""
     n = a.shape[0]
     return SuperOperator(sp.kron(sp.identity(n, format="csr"), _sp(a), format="csr"), a.dims)
 
 
 def spost(b: Operator) -> SuperOperator:
-    """Right multiplication ``X -> X B``."""
+    r"""Right multiplication :math:`X \mapsto XB`."""
     n = b.shape[0]
     return SuperOperator(sp.kron(_sp(b).T, sp.identity(n, format="csr"), format="csr"), b.dims)
 
 
 def sprepost(a: Operator, b: Operator) -> SuperOperator:
-    """Two-sided multiplication ``X -> A X B``."""
+    r"""Two-sided multiplication :math:`X \mapsto AXB`."""
     return SuperOperator(sp.kron(_sp(b).T, _sp(a), format="csr"), a.dims)
 
 

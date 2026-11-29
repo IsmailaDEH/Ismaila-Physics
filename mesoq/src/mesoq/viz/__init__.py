@@ -61,7 +61,7 @@ def plot_conductance(
     label: str | None = None,
     steps: Sequence[int] | None = None,
 ) -> Any:
-    """Conductance in units of ``2e^2/h`` with optional plateau guides."""
+    r"""Conductance in units of :math:`2e^2/h`, with optional plateau guides."""
     ax = _axes(ax)
     ax.plot(energies, G, label=label)
     for n in steps or ():

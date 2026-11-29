@@ -1,4 +1,4 @@
-"""Time-dependent operators ``H(t) = H_0 + sum_k f_k(t) H_k``."""
+r"""Time-dependent operators :math:`H(t) = H_0 + \sum_k f_k(t)\,H_k`."""
 
 from __future__ import annotations
 

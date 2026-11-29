@@ -121,7 +121,7 @@ def check_tlist(tlist: Sequence[float] | np.ndarray) -> RealArray:
 
 
 class VectorObservables:
-    """Pre-computed linear functionals ``tr(O rho)`` acting on ``vec(rho)``."""
+    r"""Pre-computed linear functionals :math:`\mathrm{tr}(O\rho)` acting on :math:`\mathrm{vec}(\rho)`."""
 
     def __init__(self, e_ops: Mapping[Hashable, Operator], liouville: bool) -> None:
         self.keys = list(e_ops)
@@ -172,7 +172,7 @@ def integrate(
     times: RealArray,
     options: SolverOptions,
 ) -> tuple[ComplexArray, dict[str, Any]]:
-    """Integrate ``dy/dt = (G0 + sum_k f_k(t) G_k) y`` on ``times``.
+    r"""Integrate :math:`\dot y = \big(G_0 + \sum_k f_k(t)\,G_k\big)\,y` on ``times``.
 
     Returns the solution with one column per time and solver statistics.
     """
