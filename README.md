@@ -8,7 +8,13 @@
 
 </div>
 
-<p align="center"><img src="figures/apercu.png" width="100%"></p>
+<p align="center"><img src="figures/apercu.png" width="100%" alt="Aperçu des trois laboratoires : spectre de bandes latérales d'un ion piégé, paramètre S de Bell–CHSH contre l'angle, oscillations de Rabi amorties d'un qubit"></p>
+
+Application web interactive (Python, Streamlit) pour explorer trois expériences de base des **technologies quantiques** : thermométrie d'un **ion piégé** par bandes latérales, violation des **inégalités de Bell (CHSH)** et dynamique d'un **qubit** avec relaxation T₁ et décohérence T₂ (équations de Bloch).
+
+> **English.** Interactive Streamlit app with three quantum-physics mini-labs: trapped-ion sideband spectroscopy and thermometry, Bell–CHSH inequality violation, and a driven qubit with T₁/T₂ decoherence (optical Bloch equations). Every model is checked against an exact result by automated tests.
+
+**Mots-clés :** physique quantique · ion piégé · Lamb-Dicke · inégalités de Bell · CHSH · qubit · sphère de Bloch · décohérence · simulation numérique · Python · Streamlit
 
 ## 🧪 Les laboratoires
 
