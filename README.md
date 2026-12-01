@@ -47,9 +47,10 @@ python -m pytest -q      # 8 tests : borne de Tsirelson, borne de Bell, limite d
 ```
 Ismaila-Physics/
 ├── app.py              # interface Streamlit (3 onglets)
+├── pages/1_Projets.py  # page « Projets » : mes simulations quantiques complètes
 ├── physique/           # modèles : ion.py, bell.py, qubit.py
 ├── tests/              # pytest, lancés par GitHub Actions
-├── apercu.py           # génère figures/apercu.png
+├── apercu.py           # génère figures/apercu.png (figures/projets/ : images de la page Projets)
 └── requirements.txt
 ```
 
