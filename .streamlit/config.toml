@@ -1,0 +1,4 @@
+[theme]
+# Rouge plus foncé que celui par défaut (#FF4B4B) : contraste de 5,6:1 sur fond
+# blanc au lieu de 3,3:1, conforme WCAG AA pour les petits textes (valeurs des curseurs).
+primaryColor = "#C62828"
