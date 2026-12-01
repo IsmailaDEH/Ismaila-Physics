@@ -9,6 +9,20 @@ from physique.ion import spectre
 from physique.qubit import bloch, population_stationnaire
 
 st.set_page_config(page_title="Physique App", page_icon="⚛️", layout="wide")
+
+# Petits écrans : marges réduites et titres plus compacts (Streamlit empile déjà
+# les colonnes sous ~640 px de large).
+st.markdown("""
+<style>
+@media (max-width: 640px) {
+  .block-container {padding: 1.2rem 0.8rem 2rem 0.8rem;}
+  h1 {font-size: 1.7rem !important;}
+  h3 {font-size: 1.15rem !important;}
+  [data-testid="stMetricValue"] {font-size: 1.4rem;}
+  .stTabs [data-baseweb="tab"] {padding-left: 0.4rem; padding-right: 0.4rem;}
+}
+</style>
+""", unsafe_allow_html=True)
 st.title("⚛️ Physique App")
 st.caption("Trois mini-laboratoires de physique quantique, par Ismaila Amadou Deh "
            "(M2 Théories Quantiques, Université de Tours). Code et tests : "
@@ -27,7 +41,7 @@ with ion_tab:
     t = aire * np.pi / (eta * omega)
     d = np.linspace(-1.3, 1.3, 2601)
     P = spectre(d, nbar, eta, omega, t)
-    fig, ax = plt.subplots(figsize=(10, 3.4))
+    fig, ax = plt.subplots(figsize=(8, 3.8), constrained_layout=True)
     ax.plot(d, P, color="#1f4e79")
     ax.set(xlabel="désaccord Δ / ν", ylabel="P_e", ylim=(0, 1.02))
     st.pyplot(fig)
@@ -49,7 +63,7 @@ with bell_tab:
     tirs = c[1].select_slider("Paires mesurées par corrélation", [100, 1000, 10_000, 100_000], 1000)
     th = np.radians(theta_deg)
     grid = np.linspace(0, np.pi / 2, 400)
-    fig, ax = plt.subplots(figsize=(8, 3.4))
+    fig, ax = plt.subplots(figsize=(8, 3.8), constrained_layout=True)
     ax.plot(np.degrees(grid), S(E_quantique, grid), label="singulet (quantique)")
     ax.plot(np.degrees(grid), S(E_local, grid), label="variables cachées locales")
     ax.axhline(2, color="k", ls=":", label="borne de Bell S = 2")
@@ -74,15 +88,20 @@ with qubit_tab:
     T2 = c[3].slider("T₂ (µs)", 0.5, 2 * T1, min(15.0, 2 * T1), 0.5)
     t = np.linspace(0, 60, 1500)
     u, v, w = bloch(t, 2 * np.pi * delta, 2 * np.pi * omega, T1, T2)
-    fig, ax = plt.subplots(1, 2, figsize=(10, 3.4), constrained_layout=True)
-    ax[0].plot(t, (w + 1) / 2)
-    ax[0].axhline(population_stationnaire(2 * np.pi * delta, 2 * np.pi * omega, T1, T2),
-                  color="k", ls=":", label="état stationnaire")
-    ax[0].set(xlabel="t (µs)", ylabel="population excitée", ylim=(0, 1))
-    ax[0].legend()
-    ax[1].plot(u, w, lw=0.8)
-    ax[1].set(xlabel="u", ylabel="w", aspect="equal", xlim=(-1.05, 1.05), ylim=(-1.05, 1.05),
-              title="trajectoire dans le plan (u, w)")
-    ax[1].add_patch(plt.Circle((0, 0), 1, fill=False, color="gray", lw=0.5))
-    st.pyplot(fig)
+    # Deux figures dans deux colonnes : côte à côte sur ordinateur, l'une sous
+    # l'autre sur téléphone (au lieu de deux panneaux écrasés dans une seule image).
+    g, d = st.columns(2)
+    fig, ax = plt.subplots(figsize=(5, 4), constrained_layout=True)
+    ax.plot(t, (w + 1) / 2)
+    ax.axhline(population_stationnaire(2 * np.pi * delta, 2 * np.pi * omega, T1, T2),
+               color="k", ls=":", label="état stationnaire")
+    ax.set(xlabel="t (µs)", ylabel="population excitée", ylim=(0, 1))
+    ax.legend()
+    g.pyplot(fig)
+    fig, ax = plt.subplots(figsize=(5, 4), constrained_layout=True)
+    ax.plot(u, w, lw=0.8)
+    ax.set(xlabel="u", ylabel="w", aspect="equal", xlim=(-1.05, 1.05), ylim=(-1.05, 1.05),
+           title="trajectoire dans le plan (u, w)")
+    ax.add_patch(plt.Circle((0, 0), 1, fill=False, color="gray", lw=0.5))
+    d.pyplot(fig)
     st.markdown("Contrainte physique : T₂ ≤ 2T₁ (la relaxation détruit aussi la cohérence).")
