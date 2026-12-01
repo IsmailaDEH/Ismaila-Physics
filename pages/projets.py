@@ -1,10 +1,14 @@
 """Page « Projets » : mes simulations de physique quantique, avec leurs résultats clés."""
 
+import inspect
 from pathlib import Path
 
 import streamlit as st
 
 FIG = Path(__file__).resolve().parent.parent / "figures" / "projets"
+# Texte alternatif des images (paramètre `alt` des versions récentes de Streamlit).
+_ALT = "alt" in inspect.signature(st.image).parameters
+
 DEPOT = "https://github.com/IsmailaDEH/Ismaila/tree/main/projets/"
 
 PROJETS = [
@@ -65,7 +69,6 @@ PROJETS = [
     },
 ]
 
-st.set_page_config(page_title="Projets · Physique App", page_icon="⚛️", layout="wide")
 st.title("📚 Mes simulations quantiques")
 st.markdown(
     "Les mini-laboratoires de cette application sont des versions allégées de projets "
@@ -79,7 +82,8 @@ for i in range(0, len(PROJETS), 2):
     for col, p in zip(colonnes, PROJETS[i:i + 2]):
         with col.container(border=True):
             st.subheader(p["titre"])
-            st.image(str(FIG / p["image"]), caption=p["legende"])
+            st.image(str(FIG / p["image"]), caption=p["legende"],
+                     **({"alt": p["legende"]} if _ALT else {}))
             st.markdown(p["resume"])
             st.markdown(f"**Résultat clé :** {p['resultat']}")
             st.caption(f"Méthodes : {p['methodes']}")
