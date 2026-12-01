@@ -22,7 +22,7 @@ Application web interactive (Python, Streamlit) pour explorer trois expériences
 |---|---|---|
 | 🪤 **Ion piégé** | Température n̄, paramètre de Lamb-Dicke η, durée d'impulsion | Porteuse et bandes latérales ; la bande rouge s'éteint à l'état fondamental ; n̄ déduit du rapport rouge/bleu, n̄/(n̄+1) |
 | 🔗 **Bell–CHSH** | Angle entre réglages, nombre de paires mesurées | S quantique jusqu'à 2√2 contre S ≤ 2 pour un modèle local ; violation en nombre d'écarts-types avec bruit statistique |
-| 🌐 **Qubit de Bloch** | Ω, Δ, T₁, T₂ (avec T₂ ≤ 2T₁) | Oscillations de Rabi amorties, trajectoire du vecteur de Bloch, état stationnaire analytique |
+| 🌐 **Qubit de Bloch** | Ω, Δ, T₁, T₂ (avec T₂ ≤ 2T₁) | Oscillations de Rabi amorties, trajectoire du vecteur de Bloch dans le plan (v, w), état stationnaire analytique |
 
 Les couplages de l'ion utilisent la formule exacte de Laguerre, Ω(n→m) = Ω e^(−η²/2) η^|m−n| √(n<!/n>!) L_{n<}^{|m−n|}(η²), au-delà de l'approximation de Lamb-Dicke. Les équations de Bloch sont intégrées numériquement et comparées à la solution stationnaire ρ_ee = ½ s/(1+s).
 
@@ -46,8 +46,8 @@ python -m pytest -q      # 8 tests : borne de Tsirelson, borne de Bell, limite d
 
 ```
 Ismaila-Physics/
-├── app.py              # interface Streamlit (3 onglets)
-├── pages/1_Projets.py  # page « Projets » : mes simulations quantiques complètes
+├── app.py              # point d'entrée : configuration et navigation
+├── pages/              # laboratoires.py (3 onglets) · projets.py (mes simulations)
 ├── physique/           # modèles : ion.py, bell.py, qubit.py
 ├── tests/              # pytest, lancés par GitHub Actions
 ├── apercu.py           # génère figures/apercu.png (figures/projets/ : images de la page Projets)
